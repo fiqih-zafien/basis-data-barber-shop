@@ -1,0 +1,169 @@
+/*==============================================================*/
+/* Table: CABANG                                                */
+/*==============================================================*/
+create table CABANG
+(
+   ID_CABANG            varchar(5) not null  comment '',
+   NAMA_CABANG          varchar(20) not null  comment '',
+   JAM_OPRASIONAL       varchar(50) not null  comment '',
+   ALAMAT_CABANG        varchar(200) not null  comment '',
+   primary key (ID_CABANG)
+);
+
+/*==============================================================*/
+/* Table: LAYANAN                                               */
+/*==============================================================*/
+create table LAYANAN
+(
+   ID_LAYANAN           varchar(5) not null  comment '',
+   ID_PELANGGAN         varchar(8)  comment '',
+   NAMA_LAYANAN         varchar(20) not null  comment '',
+   HARGA_LAYANAN        decimal(15,2) not null  comment '',
+   DESKRIPSI            varchar(500) not null  comment '',
+   primary key (ID_LAYANAN)
+);
+
+/*==============================================================*/
+/* Table: PEGAWAI                                               */
+/*==============================================================*/
+create table PEGAWAI
+(
+   ID_PEGAWAI           varchar(5) not null  comment '',
+   ID_CABANG            varchar(5)  comment '',
+   NAMA_PEGAWAI         varchar(50) not null  comment '',
+   POSISI_PEGAWAI       varchar(20) not null  comment '',
+   NO_HP_PEGAWAI        varchar(15) not null  comment '',
+   ALAMAT_PEGAWAI       varchar(200)  comment '',
+   STATUS_PEGAWAI       varchar(20) not null  comment '',
+   primary key (ID_PEGAWAI)
+);
+
+/*==============================================================*/
+/* Table: PELANGGAN                                             */
+/*==============================================================*/
+create table PELANGGAN
+(
+   ID_PELANGGAN         varchar(8) not null  comment '',
+   ID_PEGAWAI           varchar(5)  comment '',
+   NAMA_PELANGGAN       varchar(50) not null  comment '',
+   NO_HP_PELANGGAN      varchar(15) not null  comment '',
+   ALAMAT_PELANGGAN     varchar(200)  comment '',
+   TANGGAL_POTONG       date not null  comment '',
+   primary key (ID_PELANGGAN)
+);
+
+/*==============================================================*/
+/* Table: PELANGGAN_MEMBELI                                     */
+/*==============================================================*/
+create table PELANGGAN_MEMBELI
+(
+   ID_PELANGGAN         varchar(8) not null  comment '',
+   ID_PRODUK            varchar(5) not null  comment '',
+   primary key (ID_PELANGGAN, ID_PRODUK)
+);
+
+/*==============================================================*/
+/* Table: PEMESANAN                                             */
+/*==============================================================*/
+create table PEMESANAN
+(
+   KODE_PEMESANAN       varchar(5) not null  comment '',
+   ID_PEGAWAI           varchar(5)  comment '',
+   ID_PELANGGAN         varchar(8)  comment '',
+   ID_CABANG            varchar(5)  comment '',
+   TANGGAL_PESAN        date not null  comment '',
+   TANGGAL_KEDATANGAN   date not null  comment '',
+   primary key (KODE_PEMESANAN)
+);
+
+/*==============================================================*/
+/* Table: PEMESANAN_LAYANAN                                     */
+/*==============================================================*/
+create table PEMESANAN_LAYANAN
+(
+   ID_LAYANAN           varchar(5) not null  comment '',
+   KODE_PEMESANAN       varchar(5) not null  comment '',
+   primary key (ID_LAYANAN, KODE_PEMESANAN)
+);
+
+/*==============================================================*/
+/* Table: PRODUK                                                */
+/*==============================================================*/
+create table PRODUK
+(
+   ID_PRODUK            varchar(5) not null  comment '',
+   NAMA_PRODUK          varchar(50) not null  comment '',
+   JENIS_PRODUK         varchar(20) not null  comment '',
+   STOK_PRODUK          int not null  comment '',
+   HARGA_PRODUK         decimal(15,2) not null  comment '',
+   primary key (ID_PRODUK)
+);
+
+/*==============================================================*/
+/* Table: TRANSAKSI                                             */
+/*==============================================================*/
+create table TRANSAKSI
+(
+   ID_TRANSAKSI         varchar(5) not null  comment '',
+   ID_PELANGGAN         varchar(8)  comment '',
+   ID_PEGAWAI           varchar(5)  comment '',
+   ID_CABANG            varchar(5)  comment '',
+   TANGGAL_TRANSAKSI    date not null  comment '',
+   TOTAL_PEMBAYARAN     decimal(15,2) not null  comment '',
+   primary key (ID_TRANSAKSI)
+);
+
+/*==============================================================*/
+/* Table: ULASAN                                                */
+/*==============================================================*/
+create table ULASAN
+(
+   ID_ULASAN            varchar(5) not null  comment '',
+   ID_PELANGGAN         varchar(8)  comment '',
+   KOMENTAR             varchar(500) not null  comment '',
+   RATING               smallint not null  comment '',
+   primary key (ID_ULASAN)
+);
+
+alter table LAYANAN add constraint FK_LAYANAN_PELANGGAN_PELANGGA foreign key (ID_PELANGGAN)
+      references PELANGGAN (ID_PELANGGAN) on delete restrict on update restrict;
+
+alter table PEGAWAI add constraint FK_PEGAWAI_PEGAWAI_B_CABANG foreign key (ID_CABANG)
+      references CABANG (ID_CABANG) on delete restrict on update restrict;
+
+alter table PELANGGAN add constraint FK_PELANGGA_MELAYANI__PEGAWAI foreign key (ID_PEGAWAI)
+      references PEGAWAI (ID_PEGAWAI) on delete restrict on update restrict;
+
+alter table PELANGGAN_MEMBELI add constraint FK_PELANGGA_PELANGGAN_PELANGGA foreign key (ID_PELANGGAN)
+      references PELANGGAN (ID_PELANGGAN) on delete restrict on update restrict;
+
+alter table PELANGGAN_MEMBELI add constraint FK_PELANGGA_PELANGGAN_PRODUK foreign key (ID_PRODUK)
+      references PRODUK (ID_PRODUK) on delete restrict on update restrict;
+
+alter table PEMESANAN add constraint FK_PEMESANA_PEGAWAI_M_PEGAWAI foreign key (ID_PEGAWAI)
+      references PEGAWAI (ID_PEGAWAI) on delete restrict on update restrict;
+
+alter table PEMESANAN add constraint FK_PEMESANA_PEMESANAN_CABANG foreign key (ID_CABANG)
+      references CABANG (ID_CABANG) on delete restrict on update restrict;
+
+alter table PEMESANAN add constraint FK_PEMESANA_PEMESANAN_PELANGGA foreign key (ID_PELANGGAN)
+      references PELANGGAN (ID_PELANGGAN) on delete restrict on update restrict;
+
+alter table PEMESANAN_LAYANAN add constraint FK_PEMESANA_PEMESANAN_LAYANAN foreign key (ID_LAYANAN)
+      references LAYANAN (ID_LAYANAN) on delete restrict on update restrict;
+
+alter table PEMESANAN_LAYANAN add constraint FK_PEMESANA_PEMESANAN_PEMESANA foreign key (KODE_PEMESANAN)
+      references PEMESANAN (KODE_PEMESANAN) on delete restrict on update restrict;
+
+alter table TRANSAKSI add constraint FK_TRANSAKS_LOKASI_TR_CABANG foreign key (ID_CABANG)
+      references CABANG (ID_CABANG) on delete restrict on update restrict;
+
+alter table TRANSAKSI add constraint FK_TRANSAKS_TRANSAKAS_PEGAWAI foreign key (ID_PEGAWAI)
+      references PEGAWAI (ID_PEGAWAI) on delete restrict on update restrict;
+
+alter table TRANSAKSI add constraint FK_TRANSAKS_TRANSAKSI_PELANGGA foreign key (ID_PELANGGAN)
+      references PELANGGAN (ID_PELANGGAN) on delete restrict on update restrict;
+
+alter table ULASAN add constraint FK_ULASAN_ULASAN_PE_PELANGGA foreign key (ID_PELANGGAN)
+      references PELANGGAN (ID_PELANGGAN) on delete restrict on update restrict;
+

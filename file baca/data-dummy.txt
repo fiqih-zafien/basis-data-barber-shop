@@ -1,0 +1,140 @@
+-- ================================================
+-- INSERT DATA DUMMY UNTUK TESTING
+-- ================================================
+
+-- DROP DATABASE IF EXISTS db_barbershop;
+-- CREATE DATABASE db_barbershop;
+-- USE db_barbershop;
+
+-- Source dari db-barber.sql terlebih dahulu untuk membuat tables
+-- Kemudian jalankan script ini untuk insert data dummy
+
+-- ================================================
+-- INSERT CABANG
+-- ================================================
+INSERT INTO CABANG (ID_CABANG, NAMA_CABANG, JAM_OPRASIONAL, ALAMAT_CABANG) VALUES
+('C001', 'Cabang Pusat', '09:00 - 21:00', 'Jl. Sudirman No. 123, Jakarta'),
+('C002', 'Cabang Bandung', '10:00 - 22:00', 'Jl. Asia Afrika No. 45, Bandung'),
+('C003', 'Cabang Surabaya', '09:00 - 20:00', 'Jl. Tunjungan No. 78, Surabaya');
+
+-- ================================================
+-- INSERT PEGAWAI
+-- ================================================
+INSERT INTO PEGAWAI (ID_PEGAWAI, ID_CABANG, NAMA_PEGAWAI, POSISI_PEGAWAI, NO_HP_PEGAWAI, ALAMAT_PEGAWAI, STATUS_PEGAWAI) VALUES
+('P001', 'C001', 'Budi', 'Barber Kepala', '081234567890', 'Jl. Merdeka No. 1, Jakarta', 'Aktif'),
+('P002', 'C001', 'Ahmad', 'Barber', '081234567891', 'Jl. Merdeka No. 2, Jakarta', 'Aktif'),
+('P003', 'C001', 'Rini', 'Resepsionis', '081234567892', 'Jl. Merdeka No. 3, Jakarta', 'Aktif'),
+('P004', 'C002', 'Joni', 'Barber Kepala', '082123456789', 'Jl. Gatot Subroto No. 10, Bandung', 'Aktif'),
+('P005', 'C002', 'Hendra', 'Barber', '082123456790', 'Jl. Gatot Subroto No. 11, Bandung', 'Aktif'),
+('P006', 'C003', 'Bambang', 'Barber Kepala', '083112345678', 'Jl. Pemuda No. 55, Surabaya', 'Aktif');
+
+-- ================================================
+-- INSERT PELANGGAN
+-- ================================================
+INSERT INTO PELANGGAN (ID_PELANGGAN, ID_PEGAWAI, NAMA_PELANGGAN, NO_HP_PELANGGAN, ALAMAT_PELANGGAN, TANGGAL_POTONG) VALUES
+('PL001', 'P001', 'Andi Wijaya', '081987654321', 'Jl. Gatot Subroto No. 50, Jakarta', '2025-12-15'),
+('PL002', 'P002', 'Budi Santoso', '081987654322', 'Jl. Ahmad Yani No. 30, Jakarta', '2025-12-16'),
+('PL003', 'P001', 'Citra Dewi', '081987654323', 'Jl. Sudirman No. 60, Jakarta', '2025-12-17'),
+('PL004', 'P004', 'Doni Hermawan', '082098765432', 'Jl. Braga No. 25, Bandung', '2025-12-18'),
+('PL005', 'P006', 'Erwin Kusuma', '083123456789', 'Jl. Ngagel No. 15, Surabaya', '2025-12-17');
+
+-- ================================================
+-- INSERT LAYANAN
+-- ================================================
+INSERT INTO LAYANAN (ID_LAYANAN, ID_PELANGGAN, NAMA_LAYANAN, HARGA_LAYANAN, DESKRIPSI) VALUES
+('L001', NULL, 'Potong Rambut Standart', 35000.00, 'Potongan rambut standart dengan desain rapi dan presisi'),
+('L002', NULL, 'Potong Rambut Premium', 50000.00, 'Potongan rambut premium dengan konsultasi styling profesional'),
+('L003', NULL, 'Cuci Rambut', 15000.00, 'Pencucian rambut dengan sampo dan kondisioner berkualitas'),
+('L004', NULL, 'Cukur Kumis', 20000.00, 'Pencukuran kumis dengan desain sesuai keinginan'),
+('L005', NULL, 'Pewarnaan Rambut', 75000.00, 'Pewarnaan rambut dengan produk premium dan berkualitas'),
+('L006', NULL, 'Perawatan Kulit Wajah', 45000.00, 'Treatment perawatan kulit wajah untuk pria'),
+('L007', NULL, 'Creambath', 35000.00, 'Creambath dengan masker rambut premium');
+
+-- ================================================
+-- INSERT PRODUK
+-- ================================================
+INSERT INTO PRODUK (ID_PRODUK, NAMA_PRODUK, JENIS_PRODUK, STOK_PRODUK, HARGA_PRODUK) VALUES
+('PR001', 'Pomade Rambut', 'Hair Care', 50, 45000.00),
+('PR002', 'Sampo Premium', 'Hair Care', 80, 65000.00),
+('PR003', 'Aftershave', 'Grooming', 40, 55000.00),
+('PR004', 'Kemeja Barber', 'Uniform', 20, 85000.00),
+('PR005', 'Gunting Rambut', 'Tools', 10, 120000.00);
+
+-- ================================================
+-- INSERT PEMESANAN (DATA TRANSAKSI UTAMA)
+-- ================================================
+INSERT INTO PEMESANAN (KODE_PEMESANAN, ID_PEGAWAI, ID_PELANGGAN, ID_CABANG, TANGGAL_PESAN, TANGGAL_KEDATANGAN) VALUES
+('PM001', 'P001', 'PL001', 'C001', '2025-12-10', '2025-12-15'),
+('PM002', 'P002', 'PL002', 'C001', '2025-12-11', '2025-12-16'),
+('PM003', 'P001', 'PL003', 'C001', '2025-12-12', '2025-12-17'),
+('PM004', 'P004', 'PL004', 'C002', '2025-12-13', '2025-12-18'),
+('PM005', 'P006', 'PL005', 'C003', '2025-12-14', '2025-12-17');
+
+-- ================================================
+-- INSERT PEMESANAN_LAYANAN (RELASI MANY-TO-MANY)
+-- ================================================
+INSERT INTO PEMESANAN_LAYANAN (ID_LAYANAN, KODE_PEMESANAN) VALUES
+('L001', 'PM001'),
+('L003', 'PM001'),
+('L001', 'PM002'),
+('L004', 'PM002'),
+('L002', 'PM003'),
+('L003', 'PM003'),
+('L001', 'PM004'),
+('L006', 'PM004'),
+('L002', 'PM005'),
+('L007', 'PM005');
+
+-- ================================================
+-- INSERT TRANSAKSI
+-- ================================================
+INSERT INTO TRANSAKSI (ID_TRANSAKSI, ID_PELANGGAN, ID_PEGAWAI, ID_CABANG, TANGGAL_TRANSAKSI, TOTAL_PEMBAYARAN) VALUES
+('T001', 'PL001', 'P001', 'C001', '2025-12-15', 50000.00),
+('T002', 'PL002', 'P002', 'C001', '2025-12-16', 55000.00),
+('T003', 'PL003', 'P001', 'C001', '2025-12-17', 65000.00),
+('T004', 'PL004', 'P004', 'C002', '2025-12-18', 95000.00),
+('T005', 'PL005', 'P006', 'C003', '2025-12-17', 85000.00);
+
+-- ================================================
+-- INSERT ULASAN
+-- ================================================
+INSERT INTO ULASAN (ID_ULASAN, ID_PELANGGAN, KOMENTAR, RATING) VALUES
+('U001', 'PL001', 'Pelayanan sangat memuaskan, barber profesional', 5),
+('U002', 'PL002', 'Potongan rambut bagus dan harga terjangkau', 4),
+('U003', 'PL003', 'Lokasi strategis, sangat nyaman', 5),
+('U004', 'PL004', 'Rekomendasi untuk teman-teman saya', 5),
+('U005', 'PL005', 'Waktu tunggu agak lama tapi hasil maksimal', 4);
+
+-- ================================================
+-- QUERY UNTUK MELIHAT DATA (SAMPLE QUERIES DARI ALJABAR RELASIONAL)
+-- ================================================
+-- Catatan: Query-query di bawah adalah contoh dari rancangan aljabar relasional
+
+-- 1. Projection: Tampilkan nama dan no HP pelanggan
+-- SELECT NAMA_PELANGGAN, NO_HP_PELANGGAN FROM PELANGGAN;
+
+-- 2. Selection: Tampilkan pelanggan dengan alamat di Jakarta
+-- SELECT * FROM PELANGGAN WHERE ALAMAT_PELANGGAN LIKE '%Jakarta%';
+
+-- 3. Join: Tampilkan pemesanan dengan nama pelanggan, pegawai, dan cabang
+-- SELECT p.KODE_PEMESANAN, pl.NAMA_PELANGGAN, pg.NAMA_PEGAWAI, c.NAMA_CABANG
+-- FROM PEMESANAN p
+-- JOIN PELANGGAN pl ON p.ID_PELANGGAN = pl.ID_PELANGGAN
+-- JOIN PEGAWAI pg ON p.ID_PEGAWAI = pg.ID_PEGAWAI
+-- JOIN CABANG c ON p.ID_CABANG = c.ID_CABANG;
+
+-- 4. Aggregation: Total pembayaran per cabang
+-- SELECT c.NAMA_CABANG, SUM(t.TOTAL_PEMBAYARAN) as total_pembayaran
+-- FROM TRANSAKSI t
+-- JOIN CABANG c ON t.ID_CABANG = c.ID_CABANG
+-- GROUP BY c.ID_CABANG;
+
+-- 5. Natural Join: Pemesanan dengan semua detail
+-- SELECT p.*, pl.NAMA_PELANGGAN, pl.NO_HP_PELANGGAN,
+--        pg.NAMA_PEGAWAI, pg.POSISI_PEGAWAI,
+--        c.NAMA_CABANG, c.ALAMAT_CABANG
+-- FROM PEMESANAN p
+-- LEFT JOIN PELANGGAN pl ON p.ID_PELANGGAN = pl.ID_PELANGGAN
+-- LEFT JOIN PEGAWAI pg ON p.ID_PEGAWAI = pg.ID_PEGAWAI
+-- LEFT JOIN CABANG c ON p.ID_CABANG = c.ID_CABANG
+-- ORDER BY p.TANGGAL_PESAN DESC;
